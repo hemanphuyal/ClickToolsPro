@@ -1,0 +1,1 @@
+import{j as t}from"./vendor-query-DDS8Z8aj.js";import{u as r}from"./index-DRa7xfJc.js";function m(){const{t:e}=r();return t.jsxs("footer",{className:"py-8 text-center",children:[t.jsx("p",{className:"text-sm text-muted-foreground",children:e("footer.copyright")}),t.jsx("p",{className:"text-xs text-muted-foreground mt-1",children:e("footer.rights")})]})}export{m as S};

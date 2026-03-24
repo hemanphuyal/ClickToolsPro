@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Mukta:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 18% 97%;
+    --foreground: 230 28% 10%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 230 28% 10%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 28% 10%;
+    
+    --primary: 262 60% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 240 15% 93%;
+    --secondary-foreground: 230 28% 10%;
+    
+    --muted: 240 12% 92%;
+    --muted-foreground: 220 10% 46%;
+    
+    --accent: 159 100% 42%;
+    --accent-foreground: 230 28% 8%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 45 100% 51%;
+    --warning-foreground: 230 28% 8%;
+    
+    --border: 240 10% 90%;
+    --input: 240 10% 90%;
+    --ring: 262 60% 50%;
+    
+    --radius: 0.875rem;
+    
+    --surface: 240 15% 95%;
+    --surface-foreground: 230 28% 10%;
+  }
+
+  .dark {
+    --background: 230 35% 6%;
+    --foreground: 210 20% 96%;
+    
+    --card: 230 30% 10%;
+    --card-foreground: 210 20% 96%;
+    
+    --popover: 230 30% 12%;
+    --popover-foreground: 210 20% 96%;
+    
+    --primary: 262 65% 62%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 230 25% 15%;
+    --secondary-foreground: 210 15% 82%;
+    
+    --muted: 230 22% 14%;
+    --muted-foreground: 215 14% 60%;
+    
+    --accent: 159 85% 48%;
+    --accent-foreground: 159 80% 92%;
+    
+    --destructive: 0 75% 62%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 45 100% 58%;
+    --warning-foreground: 45 100% 92%;
+    
+    --border: 230 20% 18%;
+    --input: 230 20% 18%;
+    --ring: 262 65% 62%;
+    
+    --surface: 230 28% 11%;
+    --surface-foreground: 210 20% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Lato', system-ui, sans-serif;
+    overscroll-behavior: none;
+    letter-spacing: -0.01em;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  
+  img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+  
+  img.qr-image {
+    image-rendering: pixelated;
+  }
+  
+  /* Devanagari glyphs auto-rendered in Mukta, everything else stays Lato */
+  @font-face {
+    font-family: 'Lato';
+    font-style: normal;
+    font-weight: 300 900;
+    src: url('https://fonts.gstatic.com/s/mukta/v14/iJWKBXyXfDDVXYnGp32S0H3f.woff2') format('woff2');
+    unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+  }
+}
+
+@layer utilities {
+  .app-container {
+    @apply max-w-md mx-auto w-full min-h-screen relative;
+  }
+  
+  .touch-target {
+    @apply min-h-[48px] min-w-[48px];
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+  
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* Native HUD toast animations */
+@keyframes native-toast-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes native-toast-exit {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+}
+
+.native-toast-in {
+  animation: native-toast-enter 0.2s ease-out forwards;
+}
+
+.native-toast-out {
+  animation: native-toast-exit 0.15s ease-in forwards;
+}
+
+/* Clean page transitions */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splash-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.15s ease-out forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.15s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.15s ease-out forwards;
+}
+
+.animate-splash-in {
+  animation: splash-in 0.25s ease-out forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.15s ease-out forwards;
+}
+
+.animate-spring-scale {
+  animation: scale-in 0.12s ease-out;
+}
+
+.animate-icon-pop {
+  animation: scale-in 0.12s ease-out;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Premium glow */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px hsl(262 60% 50% / 0.2); }
+  50% { box-shadow: 0 0 20px hsl(262 60% 50% / 0.35); }
+}
+
+.premium-glow {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+/* Card shadow enhancement */
+.shadow-card {
+  box-shadow: 
+    0 0 0 1px hsl(var(--border) / 0.5),
+    0 1px 2px hsl(var(--foreground) / 0.03),
+    0 4px 16px -4px hsl(var(--foreground) / 0.06);
+}
+
+.dark .shadow-card {
+  box-shadow: 
+    0 0 0 1px hsl(0 0% 100% / 0.04),
+    0 1px 3px hsl(0 0% 0% / 0.3),
+    0 8px 24px -8px hsl(0 0% 0% / 0.4);
+}
+
+/* Stagger children animations */
+.stagger-children > * {
+  animation: fade-up 0.15s ease-out forwards;
+  opacity: 0;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.04s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.06s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.08s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.10s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.12s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.14s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.16s; }
+.stagger-children > *:nth-child(9) { animation-delay: 0.18s; }
+.stagger-children > *:nth-child(10) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(11) { animation-delay: 0.22s; }
+.stagger-children > *:nth-child(12) { animation-delay: 0.24s; }
+
+/* Touch feedback - Material ripple-inspired */
+.touch-feedback {
+  @apply transition-all duration-150;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.touch-feedback:active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 2px;
+}
+
+/* Native-like card press effect */
+.card-press {
+  @apply transition-all duration-200;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-press:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
